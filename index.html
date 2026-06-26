@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jexequiel Rodriguez | Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/script.js"></script>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            font-family:'Poppins',sans-serif;
+        }
+    </style>
+</head>
+
+<body class="animated-gradient text-white">
+
+    <!-- ================= Navbar ================= -->
+
+    <nav class="fixed top-0 left-0 w-full backdrop-blur-md bg-slate-950/70 border-b border-slate-800 z-50">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="flex justify-between items-center h-20">
+
+            <!-- Logo -->
+            <h1 class="text-2xl font-bold text-cyan-400">
+                Jexequiel
+            </h1>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex gap-10 text-sm font-medium">
+
+                <li><a href="#Up" class="hover:text-cyan-400 transition">Home</a></li>
+                <li><a href="#experience" class="hover:text-cyan-400 transition">About</a></li>
+                <li><a href="#skills" class="hover:text-cyan-400 transition">Skills</a></li>
+                <li><a href="#" class="hover:text-cyan-400 transition">Contact</a></li>
+
+                <li>
+                    <a href="Views/Resume.html"
+                    target="_blank"
+                    class="bg-cyan-500 hover:bg-cyan-600 px-7 py-3 rounded-lg font-semibold">
+                        View Resume
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden relative w-10 h-10 flex flex-col justify-center items-center">
+
+                <span class="hamburger-line w-7 h-0.5 bg-white rounded transition-all duration-300"></span>
+                <span class="hamburger-line w-7 h-0.5 bg-white rounded my-1.5 transition-all duration-300"></span>
+                <span class="hamburger-line w-7 h-0.5 bg-white rounded transition-all duration-300"></span>
+                
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="max-h-0 overflow-hidden transition-all duration-300 md:hidden">
+
+            <ul class="py-5 flex flex-col gap-5 text-center">
+
+                <li><a href="#Up">Home</a></li>
+                <li><a href="#experience">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#">Contact</a></li>
+                <li>
+                    <a href="Views/Resume.html"
+                    target="_blank"
+                    class="bg-cyan-500 hover:bg-cyan-600 px-7 py-3 rounded-lg font-semibold">
+                        View Resume
+                    </a>
+                </li>   
+            </ul>
+            <style>
+                #menu-btn.active .hamburger-line:nth-child(1){
+                    transform: translateY(8px) rotate(45deg);
+                }
+
+                #menu-btn.active .hamburger-line:nth-child(2){
+                    opacity:0;
+                }
+
+                #menu-btn.active .hamburger-line:nth-child(3){
+                    transform: translateY(-8px) rotate(-45deg);
+                }
+            </style>
+
+            <Script>
+                const menuBtn = document.getElementById("menu-btn");
+                const mobileMenu = document.getElementById("mobile-menu");
+
+                menuBtn.addEventListener("click", () => {
+
+                    menuBtn.classList.toggle("active");
+
+                    if (mobileMenu.classList.contains("max-h-0")) {
+                        mobileMenu.classList.remove("max-h-0");
+                        mobileMenu.classList.add("max-h-96");
+                    } else {
+                        mobileMenu.classList.remove("max-h-96");
+                        mobileMenu.classList.add("max-h-0");
+                    }
+                });
+            </Script>
+        </div>
+
+    </div>
+
+</nav>
+    <!-- ================= Hero ================= -->
+
+    <section id="Up" class="min-h-screen flex items-center py-24">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <!-- Left -->
+
+                <div>
+
+                    <p class="text-cyan-400 font-medium mb-3">
+                        👋 Hello, I'm
+                    </p>
+
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+
+                        Jexequiel <br>
+
+                        <span class="text-cyan-400">
+                            Rodriguez
+                        </span>
+
+                    </h1>
+
+                    <h2 class="mt-6 text-2xl md:text-3xl font-semibold text-gray-300">
+                        I'm a
+                        <span id="typing" class="text-cyan-400"></span>
+                    </h2>
+
+                    <p class="mt-6 text-gray-400 leading-8 max-w-xl">
+
+                        I build responsive and user-friendly web applications
+                        using HTML, Tailwind CSS, JavaScript, React, Node.js,
+                        and MySQL. I enjoy creating systems that solve
+                        real-world problems while delivering clean and modern
+                        user experiences.
+
+                    </p>
+                    <script>
+                        new Typed("#typing", {
+                            strings: [  
+                                "Full Stack Developer",
+                                "Frontend Developer",
+                                "React Developer",
+                                "Information Systems Analyst",
+                                "Problem Solver"
+                            ],
+                            typeSpeed: 70,
+                            backSpeed: 40,
+                            backDelay: 1500,
+                            loop: true,
+                            showCursor: true,
+                            cursorChar: "|"
+                        });
+                    </script>
+                    <div class="flex flex-wrap gap-5 mt-10">
+
+                        <a href="Views/Resume.html"
+                            target="_blank"
+                            class="bg-white text-slate-900 hover:bg-gray-200 transition px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+
+                            <i class="fas fa-eye"></i>
+                            Resume
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Right -->
+
+                <div class="flex justify-center">
+
+                    <div class="relative">
+
+                        <!-- Glow -->
+
+                        <div class="absolute inset-0 bg-cyan-500 blur-3xl opacity-30 rounded-full"></div>
+
+                        <!-- Image -->
+
+                        <img
+                            src="https://scontent.fmnl37-2.fna.fbcdn.net/v/t39.30808-6/617145452_25661189126823618_8193167293844762352_n.jpg?stp=dst-webp_e15_q70_s770x770_tt1_u&efg=eyJ1cmxnZW4iOiJ1cmxnZW5fZnJvbV91cmwifQ&_nc_eui2=AeHwiJFwRCqmg4O1o48u8C4jYBHUN4Pu_OdgEdQ3g-78569CBfI4DaQ5rl6sV35sZh--Ik65Mwju6jjatoMw85c1&_nc_cid=0&_nc_ad=z-m&_nc_rml=0&_nc_ht=scontent.fmnl37-2.fna&_nc_cat=108&_nc_ohc=EW-OmVNVMbcQ7kNvwHO4XaW&_nc_gid=3TKkaXj3093DW5s6BRa-LQ&ccb=1-7&_nc_sid=6ee11a&oh=00_Af9u41b93Q8DtdZxwGtVprBd56IppivS73Tf0L4Xr-3Dtg&oe=6A442DDE"
+                            class="relative rounded-full border-4 border-cyan-400 w-80 h-80 object-cover shadow-2xl"
+                            alt="Profile">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= Experience ================= -->
+
+<section id="experience" class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Section Heading -->
+        <div class="text-center mb-16">
+
+            <p class="text-cyan-400 font-semibold uppercase tracking-widest">
+                My Journey
+            </p>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-3">
+                Work Experience
+            </h2>
+
+            <p class="text-gray-400 mt-5 max-w-2xl mx-auto">
+                My professional journey has strengthened my analytical thinking,
+                communication, and problem-solving skills while preparing me for
+                a career in software development and information systems.
+            </p>
+
+        </div>
+
+        <!-- Timeline -->
+
+        <div class="relative border-l-2 border-cyan-500 ml-4">
+
+            <!-- Experience 1 -->
+
+            <div class="mb-16 ml-8">
+
+                <span
+                    class="absolute -left-[11px] w-5 h-5 bg-cyan-500 rounded-full border-4 border-slate-950">
+                </span>
+
+                <div class="bg-slate-900 rounded-xl p-8 border border-slate-800 hover:border-cyan-500 transition">
+
+                    <p class="text-cyan-400 font-medium">
+                        2024 - Present
+                    </p>
+
+                    <h3 class="text-2xl font-bold mt-2">
+                        Fraud Analyst
+                    </h3>
+
+                    <p class="text-gray-400 mt-1">
+                        TELUS Digital
+                    </p>
+
+                    <ul class="mt-6 space-y-3 text-gray-300">
+
+                        <li>✔ Investigated suspicious transactions and account activities.</li>
+
+                        <li>✔ Performed data analysis to identify fraud patterns.</li>
+
+                        <li>✔ Applied critical thinking in high-risk decision making.</li>
+
+                        <li>✔ Maintained data accuracy while meeting strict quality standards.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- Experience 2 -->
+
+            <div class="ml-8">
+
+                <span
+                    class="absolute -left-[11px] w-5 h-5 bg-cyan-500 rounded-full border-4 border-slate-950">
+                </span>
+
+                <div class="bg-slate-900 rounded-xl p-8 border border-slate-800 hover:border-cyan-500 transition">
+
+                    <p class="text-cyan-400 font-medium">
+                        2023 - 2024
+                    </p>
+
+                    <h3 class="text-2xl font-bold mt-2">
+                        Customer Service Representative
+                    </h3>
+
+                    <p class="text-gray-400 mt-1">
+                        Concentrix
+                    </p>
+
+                    <ul class="mt-6 space-y-3 text-gray-300">
+
+                        <li>✔ Assisted customers through phone, chat, and email.</li>
+
+                        <li>✔ Resolved technical and account-related concerns efficiently.</li>
+
+                        <li>✔ Developed excellent communication and interpersonal skills.</li>
+
+                        <li>✔ Worked in a fast-paced, performance-driven environment.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Skills ================= -->
+
+<section id="skills" class="py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+        <div class="text-center mb-16">
+
+            <p class="text-cyan-400 font-semibold uppercase tracking-widest">
+                My Skills
+            </p>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-3">
+                Technologies I Work With
+            </h2>
+
+            <p class="text-gray-400 mt-5 max-w-2xl mx-auto">
+                I enjoy building modern, responsive, and scalable web
+                applications using these technologies and tools.
+            </p>
+
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mt-12">
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-html5-plain colored text-5xl"></i>
+        <p class="mt-3">HTML5</p>
+    </div>
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-css3-plain colored text-5xl"></i>
+        <p class="mt-3">CSS3</p>
+    </div>
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-tailwindcss-original colored text-5xl"></i>
+        <p class="mt-3">Tailwind CSS</p>
+    </div>
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-javascript-plain colored text-5xl"></i>
+        <p class="mt-3">JavaScript</p>
+    </div>
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-react-original colored text-5xl"></i>
+        <p class="mt-3">React</p>
+    </div>
+
+    <div class="bg-slate-900 rounded-xl p-6 text-center border border-slate-800 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+        <i class="devicon-nodejs-plain colored text-5xl"></i>
+        <p class="mt-3">Node.js</p>
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+    <!-- ================= Scroll Indicator ================= -->
+    <!--
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+
+        <div class="animate-bounce">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-8 h-8 text-cyan-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+
+                <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"/>
+
+            </svg>
+
+        </div>
+
+    </div> 
+    -->
+    <!-- ================= Footer ================= -->
+
+<footer class="bg-slate-900 border-t border-slate-800">
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="grid md:grid-cols-3 gap-10">
+
+            <!-- Logo / About -->
+            <div>
+
+                <h2 class="text-3xl font-bold text-cyan-400">
+                    Jex.
+                </h2>
+
+                <p class="mt-4 text-gray-400 leading-7">
+                    Passionate Full Stack Developer dedicated to building
+                    modern, responsive, and user-friendly web applications.
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+
+                <h3 class="text-xl font-semibold mb-4">
+                    Quick Links
+                </h3>
+
+                <ul class="space-y-3 text-gray-400">
+
+                    <li>
+                        <a href="#Up" class="hover:text-cyan-400 transition">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#experience" class="hover:text-cyan-400 transition">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#skills" class="hover:text-cyan-400 transition">
+                            Skills
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact" class="hover:text-cyan-400 transition">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Social -->
+            <div>
+
+                <h3 class="text-xl font-semibold mb-4">
+                    Connect With Me
+                </h3>
+
+                <div class="flex gap-5 text-2xl">
+
+                    <a href="https://github.com/yourusername"
+                        target="_blank"
+                        class="hover:text-cyan-400 transition">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+                    <a href="https://linkedin.com/in/yourusername"
+                        target="_blank"
+                        class="hover:text-cyan-400 transition">
+
+                        <i class="fab fa-linkedin"></i>
+
+                    </a>
+
+                    <a href="mailto:your@email.com"
+                        class="hover:text-cyan-400 transition">
+
+                        <i class="fas fa-envelope"></i>
+
+                    </a>
+
+                    <a href="https://www.facebook.com/jexequiel17"
+                        target="_blank"
+                        class="hover:text-cyan-400 transition">
+
+                        <i class="fab fa-facebook"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-slate-800 mt-10 pt-6">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <p class="text-gray-500 text-sm">
+                    © 2026 Jexequiel Rodriguez. All Rights Reserved.
+                </p>
+
+                <p class="text-gray-500 text-sm">
+                    Built with ❤️ using HTML & Tailwind CSS
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

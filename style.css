@@ -1,0 +1,28 @@
+@keyframes gradientMove {
+    0% {
+        background-position: left;
+    }
+    50% {
+        background-position: right;
+    }
+    100% {
+        background-position: left;
+    }
+}
+
+.animated-gradient{
+    background: linear-gradient(
+        -45deg,
+        #020617,
+        #0f172a,
+        #164e63,
+        #1e293b
+    );
+    background-size:400% 400%;
+    animation:gradientMove 8s ease infinite;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
