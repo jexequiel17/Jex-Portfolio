@@ -22,9 +22,20 @@
     animation:gradientMove 8s ease infinite;
 }
 
-
 html {
     scroll-behavior: smooth;
+}
+
+#menu-btn.active .hamburger-line:nth-child(1){
+    transform: translateY(8px) rotate(45deg);
+}
+
+#menu-btn.active .hamburger-line:nth-child(2){
+    opacity:0;
+}
+
+#menu-btn.active .hamburger-line:nth-child(3){
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 .flip-card {
